@@ -10,11 +10,11 @@ void hitungKuadrat(int banyakAngka)
     }
 }
 
-int main(int argc, char const *argv[])
+int main()
 {
     int banyakAngka;
 
-    cout << "Masukan berapa banyak angka yang mau di kuadratkan : ";
+    cout << "Masukkan berapa banyak angka yang mau dikuadratkan: ";
     cin >> banyakAngka;
 
     hitungKuadrat(banyakAngka);

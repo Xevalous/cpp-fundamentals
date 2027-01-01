@@ -12,10 +12,8 @@ int main()
 
     cout << "Pola persegi:\n";
 
-    // Kebawah
     for (int i = 0; i < baris; i++)
     {
-        // Kekanan
         for (int j = 0; j < kolom; j++)
         {
             cout << "* ";

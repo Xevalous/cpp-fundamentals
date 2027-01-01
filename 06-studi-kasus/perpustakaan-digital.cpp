@@ -1,8 +1,8 @@
 #include <iostream>
+#include <limits>
 #include <string>
 using namespace std;
 
-// Struktur data untuk buku
 struct Buku
 {
     string judul;
@@ -15,7 +15,6 @@ const int MAX_BUKU = 100;
 Buku daftarBuku[MAX_BUKU];
 int jumlahBuku = 0;
 
-// Menambah buku baru
 void tambahBuku(string judul, string penulis, string isbn)
 {
     if (jumlahBuku < MAX_BUKU)
@@ -30,7 +29,6 @@ void tambahBuku(string judul, string penulis, string isbn)
     }
 }
 
-// Menampilkan semua buku
 void tampilkanBuku()
 {
     if (jumlahBuku == 0)
@@ -50,7 +48,6 @@ void tampilkanBuku()
     }
 }
 
-// Meminjam buku
 void pinjamBuku(string isbn)
 {
     bool ditemukan = false;
@@ -77,7 +74,6 @@ void pinjamBuku(string isbn)
     }
 }
 
-// Mengembalikan buku
 void kembalikanBuku(int index)
 {
     if (index >= 0 && index < jumlahBuku)
@@ -98,7 +94,6 @@ void kembalikanBuku(int index)
     }
 }
 
-// Mencari buku
 void cariBuku(string kataKunci)
 {
     bool ditemukan = false;
@@ -152,7 +147,8 @@ int main()
         case 1:
         {
             string judul, penulis, isbn;
-            cin.ignore();
+            // Bersihkan sisa newline di buffer input sebelum membaca teks dengan getline
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
             cout << "Masukkan judul: ";
             getline(cin, judul);
             cout << "Masukkan penulis: ";
@@ -168,7 +164,7 @@ int main()
         case 3:
         {
             string isbn;
-            cin.ignore();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
             cout << "Masukkan ISBN buku yang ingin dipinjam: ";
             getline(cin, isbn);
             pinjamBuku(isbn);
@@ -179,13 +175,14 @@ int main()
             int index;
             cout << "Masukkan nomor buku yang ingin dikembalikan: ";
             cin >> index;
+            // Konversi nomor tampilan (mulai dari 1) ke indeks array (mulai dari 0)
             kembalikanBuku(index - 1);
             break;
         }
         case 5:
         {
             string kataKunci;
-            cin.ignore();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
             cout << "Masukkan kata kunci pencarian (judul atau ISBN): ";
             getline(cin, kataKunci);
             cariBuku(kataKunci);

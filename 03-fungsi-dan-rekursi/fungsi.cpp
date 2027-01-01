@@ -4,15 +4,14 @@ using namespace std;
 int hitungKuadrat(int angka)
 {
     int hitung = angka * angka;
-
     return hitung;
 }
 
-int main(int argc, char const *argv[])
+int main()
 {
     int banyakAngka;
 
-    cout << "Masukan berapa banyak angka yang mau di kuadratkan : ";
+    cout << "Masukkan berapa banyak angka yang mau dikuadratkan: ";
     cin >> banyakAngka;
 
     for (int i = 0; i < banyakAngka; i++)

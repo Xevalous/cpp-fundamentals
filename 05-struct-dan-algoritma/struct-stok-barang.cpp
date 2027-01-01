@@ -1,4 +1,7 @@
 #include <iostream>
+#include <limits>
+#include <string>
+#include <vector>
 using namespace std;
 
 struct Barang
@@ -16,12 +19,18 @@ int main()
     cout << "Masukkan jumlah barang: ";
     cin >> jumlahBarang;
 
-    Barang dataBarang[jumlahBarang];
+    if (jumlahBarang <= 0)
+    {
+        cout << "Jumlah barang harus lebih dari 0." << endl;
+        return 0;
+    }
 
-    // Input data barang
+    vector<Barang> dataBarang(jumlahBarang);
+
     for (int i = 0; i < jumlahBarang; i++)
     {
-        cin.ignore();
+        // Bersihkan sisa newline di buffer input sebelum membaca teks dengan getline
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
         cout << endl
              << "Data Barang ke-" << (i + 1) << endl;
         cout << "Masukkan nama barang: ";
@@ -34,7 +43,6 @@ int main()
         cin >> dataBarang[i].harga;
     }
 
-    // Menampilkan data barang
     cout << endl
          << "=== Data Stok Barang ===" << endl;
     for (int i = 0; i < jumlahBarang; i++)

@@ -1,5 +1,5 @@
-
 #include <iostream>
+#include <limits>
 #include <string>
 using namespace std;
 
@@ -8,6 +8,7 @@ struct Kendaraan
     string plat;
     string jenis;
     string waktuMasuk;
+    // Penanda slot terisi agar data tidak perlu digeser saat kendaraan keluar
     bool aktif;
 };
 
@@ -24,7 +25,8 @@ void tambahKendaraan()
     }
 
     Kendaraan kendaraanBaru;
-    cin.ignore();
+    // Bersihkan sisa newline di buffer input sebelum membaca teks dengan getline
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
     cout << "\nMasukkan plat nomor: ";
     getline(cin, kendaraanBaru.plat);
     cout << "Masukkan jenis kendaraan: ";
@@ -48,7 +50,7 @@ void tambahKendaraan()
 void keluarParkir()
 {
     string platNomor;
-    cin.ignore();
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
     cout << "\nMasukkan plat nomor kendaraan yang keluar: ";
     getline(cin, platNomor);
 
@@ -92,7 +94,6 @@ int main()
 {
     int pilihan;
 
-    // Inisialisasi semua tempat parkir sebagai tidak aktif terlebih dahulu
     for (int i = 0; i < KAPASITAS_PARKIR; i++)
     {
         tempatParkir[i].aktif = false;

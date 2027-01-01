@@ -8,19 +8,15 @@ int main()
     cout << "Masukkan tinggi segitiga: ";
     cin >> tinggi;
 
-    cout << "Pola segitiga sama kaki:" << endl;
+    cout << "Pola segitiga siku-siku:" << endl;
 
     for (int i = 0; i < tinggi; i++)
     {
-        for (int j = 0; j < tinggi - i - 1; j++)
+        for (int j = 0; j <= i; j++)
         {
-            cout << "-";
+            cout << "* ";
         }
 
-        for (int k = 0; k < 2 * i + 1; k++)
-        {
-            cout << "*";
-        }
         cout << endl;
     }
 
