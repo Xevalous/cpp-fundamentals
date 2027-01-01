@@ -1,2 +1,12 @@
-.vscode
-.exe
+# Compiled binaries and build artifacts
+*.exe
+*.out
+*.o
+*.obj
+*.pdb
+a.out
+build/
+
+# Editor and runner temporary files
+.vscode/
+tempCodeRunnerFile.*
