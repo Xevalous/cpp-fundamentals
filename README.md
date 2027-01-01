@@ -1,6 +1,6 @@
 # C++ Fundamentals
 
-Kumpulan latihan dan studi kasus pemrograman C++ dasar untuk perkuliahan. Materi disusun secara bertahap dari sintaks dasar hingga penerapan `struct`, algoritma pengurutan sederhana, dan studi kasus berbasis konsol.
+Kumpulan latihan dan studi kasus pemrograman C++ dasar yang saya kerjakan saat kuliah. Materi disusun secara bertahap dari sintaks dasar hingga penerapan `struct`, algoritma pengurutan sederhana, dan studi kasus berbasis konsol.
 
 ## Daftar Materi
 
